@@ -8227,13 +8227,18 @@
             "type": "string",
             "format": "uuid",
             "title": "Contractor Company Id"
+          },
+          "contractor_company_name": {
+            "type": "string",
+            "title": "Contractor Company Name"
           }
         },
         "type": "object",
         "required": [
           "id",
           "full_name",
-          "contractor_company_id"
+          "contractor_company_id",
+          "contractor_company_name"
         ],
         "title": "MyFieldWorkerOut"
       },
