@@ -3574,7 +3574,7 @@
           "impediments"
         ],
         "summary": "Report Impediment",
-        "description": "RF16-RF17 — the field worker signals they cannot execute this stop (scope=STOP) or the\nrest of the route (scope=ROUTE_REMAINDER); what it covers goes back to the pool and the\nmanagers are alerted and notified. The report, and the released stops' `release_reason`,\nare the record — no audit-trail entry is appended here.",
+        "description": "RF16-RF17 — the field worker signals they cannot execute this stop (scope=STOP) or the\nrest of the route (scope=ROUTE_REMAINDER); what it covers goes back to the pool and the\nmanagers are alerted and notified. The report, and the released stops' `release_reason`,\nare the record — no audit-trail entry is appended here. A re-send with the same\n`idempotency_key` answers 201 with the first report and changes nothing.",
         "operationId": "report_impediment_routes__route_id__impediments_post",
         "security": [
           {
@@ -7777,6 +7777,18 @@
             "type": "string",
             "format": "date-time",
             "title": "Reported At"
+          },
+          "idempotency_key": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Idempotency Key"
           }
         },
         "type": "object",
@@ -9997,6 +10009,17 @@
               }
             ],
             "title": "Accuracy M"
+          },
+          "client_clock_offset_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Client Clock Offset Seconds"
           }
         },
         "type": "object",
