@@ -634,54 +634,6 @@
         }
       }
     },
-    "/routes/{route_id}": {
-      "get": {
-        "tags": [
-          "routes"
-        ],
-        "summary": "Get Route",
-        "operationId": "get_route_routes__route_id__get",
-        "security": [
-          {
-            "HTTPBearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "route_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Route Id"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RouteOut"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/check-ins": {
       "post": {
         "tags": [
@@ -3236,50 +3188,6 @@
             }
           }
         }
-      },
-      "post": {
-        "tags": [
-          "service-points"
-        ],
-        "summary": "Create Service Point",
-        "operationId": "create_service_point_service_points_post",
-        "security": [
-          {
-            "HTTPBearer": []
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ServicePointCreateRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ServicePointOut"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
       }
     },
     "/service-points/{point_id}": {
@@ -4187,82 +4095,6 @@
             "HTTPBearer": []
           }
         ]
-      }
-    },
-    "/alerts": {
-      "get": {
-        "tags": [
-          "monitoring"
-        ],
-        "summary": "Get Alerts",
-        "description": "RF41 — the dashboard's alert list, optionally filtered by `status` and/or `route_id`.",
-        "operationId": "get_alerts_alerts_get",
-        "security": [
-          {
-            "HTTPBearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "status",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "$ref": "#/components/schemas/AlertStatus"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Status"
-            }
-          },
-          {
-            "name": "route_id",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "format": "uuid"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Route Id"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/AlertOut"
-                  },
-                  "title": "Response Get Alerts Alerts Get"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
       }
     },
     "/alerts/{alert_id}/acknowledge": {
@@ -9323,37 +9155,6 @@
           "RELEASED"
         ],
         "title": "RouteStopStatus"
-      },
-      "ServicePointCreateRequest": {
-        "properties": {
-          "floor_id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Floor Id"
-          },
-          "name": {
-            "type": "string",
-            "title": "Name"
-          },
-          "description": {
-            "type": "string",
-            "title": "Description"
-          },
-          "service_type_id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Service Type Id"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "floor_id",
-          "name",
-          "description",
-          "service_type_id"
-        ],
-        "title": "ServicePointCreateRequest"
       },
       "ServicePointOut": {
         "properties": {
